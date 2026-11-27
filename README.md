@@ -1,5 +1,6 @@
 # Breast Cancer Classification Using Machine Learning
 
+
 ## Project Overview
 
 This project focuses on classifying breast tumors as Benign (B) or Malignant (M) using Machine Learning techniques.
@@ -45,19 +46,23 @@ The project includes the following steps:
 - Hyperparameter Optimization using GridSearchCV
 - Model Evaluation and Comparison
 
+## Running the Notebook
+
+1. Open `Breast_Cancer_Classification_DS471.ipynb` in Google Colab or Jupyter.
+2. Run the cells in order. The notebook reads the original `wdbc.data` from UCI automatically. For offline use, download the headerless file and place it beside the notebook before running it.
+3. The checked run used Python 3.12 and scikit-learn 1.8.0. The notebook also uses pandas, NumPy, Matplotlib, and seaborn.
+
+The Logistic Regression and MLP pipelines fit scaling within each training fold. The recommended model is selected using external validation recall, external validation F1, and training cross-validation accuracy, in that order. Test results are generated after model selection.
+
 ## Results
 
-The best-performing model was Logistic Regression.
+Logistic Regression was selected before test evaluation based on higher training cross-validation accuracy after ties on external validation recall and F1-score.
 
-### Test Performance
-
-| Metric | Score |
-|---|---:|
-| Accuracy | 98.84% |
-| Precision | 96.97% |
-| Recall | 100% |
-| F1-score | 98.46% |
-| ROC-AUC | 1.00 |
+| Model | Accuracy | Precision | Malignant Recall | F1 | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| Logistic Regression | 98.84% | 96.97% | 100.00% | 98.46% | 1.0000 |
+| Random Forest | 97.67% | 100.00% | 93.75% | 96.77% | 1.0000 |
+| Neural Network | 100.00% | 100.00% | 100.00% | 100.00% | 1.0000 |
 
 ## Tools and Libraries
 
@@ -72,8 +77,8 @@ The best-performing model was Logistic Regression.
 ## Repository Contents
 
 - `Breast_Cancer_Classification_DS471.ipynb`: Complete project notebook.
-- `DS471 Project.docx`: Project report in Word format.
-- `DS471 Project.pdf`: Project report in PDF format.
+- `DS471_Project_Revised.docx`: Project report in Word format.
+- `DS471_Project_Revised.pdf`: Project report in PDF format.
 - `README.md`: Project description and documentation.
 
 ## Dataset Source
